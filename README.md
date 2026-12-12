@@ -1,28 +1,38 @@
-# Parking Lot Tracker — Smart Parking & Real-Time Reservation Database System
+# Parking Lot Tracker
 
-A smart parking management and real-time reservation system developed as a **Database Management Systems** course project at **Shaqra University** (College of Computing & Information Technology). The system combines a relational **MySQL** database with a **Flask** web interface to track parking spot availability and manage reservations cleanly.
+Smart Parking & Real-Time Reservation Database System developed for the **Database Management Systems** course at **Shaqra University** (College of Computing & Information Technology).
 
-## Key Features
-- **Real-Time Spot Tracking:** Displays total parking spots, available spots, and reserved spots dynamically based on database records.
-- **Reservation Management:** Allows users to create new reservations and cancel existing ones with transaction handling (`COMMIT` / `ROLLBACK`).
-- **Relational Integrity & Automation:** Uses foreign key `CASCADE` rules and MySQL triggers to keep spot availability aligned with reservation changes.
-- **Reporting & Query Optimization:** Includes database views (`vw_reservation_details`, `vw_available_spots`) and indexes (`idx_cars_plate`, `idx_parkings_location`, `idx_reservations_time`).
-- **Web Dashboard & Interface:** Built with Python (Flask), `mysql-connector-python`, HTML, and CSS over a Client-Server architecture.
+## Overview
+Parking Lot Tracker is a database-driven parking management system that tracks parking spot availability in real time and handles reservations using **MySQL** and a **Flask** web interface over a Client-Server architecture.
 
-## Database Schema Overview
-The relational schema (`parking_lot_tracker`) consists of four core tables:
-- `user`: Stores user accounts (`User_ID`, `User_name`, `Password`, `Role`).
-- `cars`: Stores vehicle details (`Car_ID`, `Plate_Number`, `Owner_Name`).
-- `parkings`: Stores parking spot information (`Spot_ID`, `Location`, `Availability`).
-- `reservations`: Links users, cars, and parking spots (`Reservation_ID`, `Start_Time`, `End_Time`, `User_ID`, `Car_ID`, `Spot_ID`).
+## Database Design & Features
+- **Relational Schema (`parking_lot_tracker`):**
+  - `user` (`User_ID`, `User_name`, `Password`, `Role`)
+  - `cars` (`Car_ID`, `Plate_Number`, `Owner_Name`)
+  - `parkings` (`Spot_ID`, `Location`, `Availability`)
+  - `reservations` (`Reservation_ID`, `Start_Time`, `End_Time`, `User_ID`, `Car_ID`, `Spot_ID`)
+- **Foreign Key Constraints:** `ON DELETE CASCADE` and `ON UPDATE CASCADE` on `reservations`.
+- **Triggers:** Designed to respond to reservation inserts/deletes and pre-delete checks on cars and users (`trg_after_reservation_insert`, `trg_after_reservation_delete`, `trg_before_car_delete`, `trg_before_user_delete`).
+- **Views:**
+  - `vw_reservation_details`
+  - `vw_available_spots`
+- **Indexes:**
+  - `idx_cars_plate` on `cars(Plate_Number)`
+  - `idx_parkings_location` on `parkings(Location)`
+  - `idx_reservations_time` on `reservations(Start_Time, End_Time)`
 
 ## Project Structure
 ```text
 parking-lot-tracker/
-├── backend/
-├── database/
-├── docs/
-├── frontend/
 ├── .gitignore
+├── README.md
 ├── requirements.txt
-└── README.md
+├── docs/
+│   └── Parking lot tracker (3).pdf
+└── sql/
+    ├── 01_schema_and_cascade.sql
+    ├── 02_seed_data.sql
+    ├── 03_views_and_indexes.sql
+    └── 04_triggers_and_tests.sql
+└── app/
+    └── app.py
